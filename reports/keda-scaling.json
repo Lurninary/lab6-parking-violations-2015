@@ -1,0 +1,5 @@
+{
+  "replicas_before": 1,
+  "ready_replicas_after": 2,
+  "trigger": "cron, deterministic local scaling test, not Kafka lag"
+}

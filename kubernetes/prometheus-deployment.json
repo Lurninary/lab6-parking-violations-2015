@@ -1,0 +1,71 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "prometheus",
+    "namespace": "lab6"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "prometheus"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "prometheus"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "prometheus",
+            "image": "prom/prometheus:v3.0.1",
+            "ports": [
+              {
+                "containerPort": 9090
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "96Mi"
+              },
+              "limits": {
+                "memory": "256Mi"
+              }
+            },
+            "volumeMounts": [
+              {
+                "name": "config",
+                "mountPath": "/etc/prometheus/prometheus.yml",
+                "subPath": "prometheus.yml"
+              },
+              {
+                "name": "alerts",
+                "mountPath": "/etc/prometheus/alerts.yml",
+                "subPath": "alerts.yml"
+              }
+            ]
+          }
+        ],
+        "volumes": [
+          {
+            "name": "config",
+            "configMap": {
+              "name": "prometheus"
+            }
+          },
+          {
+            "name": "alerts",
+            "configMap": {
+              "name": "alerts"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

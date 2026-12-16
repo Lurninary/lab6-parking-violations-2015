@@ -1,0 +1,22 @@
+DVC version: 3.59.1 (pip)
+-------------------------
+Platform: Python 3.11.18 on Linux-7.0.14-linuxkit-x86_64-with-glibc2.36
+Subprojects:
+	dvc_data = 3.16.12
+	dvc_objects = 5.3.1
+	dvc_render = 1.0.2
+	dvc_task = 0.40.2
+	scmrepo = 3.6.2
+Supports:
+	http (aiohttp = 3.14.5, aiohttp-retry = 2.9.1),
+	https (aiohttp = 3.14.5, aiohttp-retry = 2.9.1)
+Config:
+	Global: /root/.config/dvc
+	System: /etc/xdg/dvc
+Cache types: hardlink, symlink
+Cache directory: overlay on overlay
+Caches: local
+Remotes: None
+Workspace directory: overlay on overlay
+Repo: dvc (no_scm)
+Repo.site_cache_dir: /var/tmp/dvc/repo/f66d5aa96464b99d7b3f6bbc82c61dc0

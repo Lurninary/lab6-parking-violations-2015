@@ -1,0 +1,6 @@
+FROM python:3.11-slim-bookworm
+RUN pip install --no-cache-dir dvc==3.59.1 pathspec==0.12.1
+WORKDIR /work
+COPY data /work/data
+COPY app/dvc6.py /work/dvc6.py
+CMD ["python","/work/dvc6.py"]

@@ -1,0 +1,17 @@
+{
+  "dataset": "Parking_Violations_2015",
+  "variant": 3,
+  "target": "Violation Code=21; Violation Code and descriptions excluded from features",
+  "features": [
+    "f0",
+    "f1",
+    "f2",
+    "f3"
+  ],
+  "fixture_rows": 22385,
+  "source_bytes": 2864071408,
+  "fixture_selection": "first 24000 parseable archive rows, unique source ID, sorted chronologically; convenience sample, not representative",
+  "latency_percentile": 95,
+  "latency_requirement_ms": 55,
+  "cost_requirement": "cost/job reduction >=30% through dynamic allocation"
+}

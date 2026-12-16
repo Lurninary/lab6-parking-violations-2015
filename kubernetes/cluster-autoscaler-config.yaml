@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cluster-autoscaler-config-profile
+  namespace: kube-system
+data:
+  config: |
+    scaleDownUnneededTime: 10m
+    scaleDownDelayAfterAdd: 10m
+    scaleDownUtilizationThreshold: 0.5

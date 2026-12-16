@@ -1,0 +1,27 @@
+{
+  "apiVersion": "keda.sh/v1alpha1",
+  "kind": "ScaledObject",
+  "metadata": {
+    "name": "model-scaling",
+    "namespace": "lab6"
+  },
+  "spec": {
+    "scaleTargetRef": {
+      "name": "model"
+    },
+    "pollingInterval": 5,
+    "minReplicaCount": 1,
+    "maxReplicaCount": 2,
+    "triggers": [
+      {
+        "type": "cron",
+        "metadata": {
+          "timezone": "Etc/UTC",
+          "start": "0 0 * * *",
+          "end": "59 23 * * *",
+          "desiredReplicas": "2"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "node-exporter",
+    "namespace": "lab6"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "node-exporter"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "node-exporter"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "node-exporter",
+            "image": "prom/node-exporter:v1.8.2",
+            "ports": [
+              {
+                "containerPort": 9100
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "64Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

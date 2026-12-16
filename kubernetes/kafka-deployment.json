@@ -1,0 +1,63 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "kafka",
+    "namespace": "lab6"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "kafka"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "kafka"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "name": "kafka",
+            "image": "docker.redpanda.com/redpandadata/redpanda:v24.3.1",
+            "ports": [
+              {
+                "containerPort": 9092
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "args": [
+              "redpanda",
+              "start",
+              "--smp",
+              "1",
+              "--memory",
+              "384M",
+              "--reserve-memory",
+              "0M",
+              "--overprovisioned",
+              "--node-id",
+              "0",
+              "--check=false",
+              "--kafka-addr",
+              "PLAINTEXT://0.0.0.0:9092",
+              "--advertise-kafka-addr",
+              "PLAINTEXT://kafka:9092"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

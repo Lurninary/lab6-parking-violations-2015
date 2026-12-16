@@ -1,0 +1,37 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "spot-executor-profile"
+  },
+  "spec": {
+    "nodeSelector": {
+      "node.kubernetes.io/instance-type": "c5.xlarge",
+      "capacity-type": "spot"
+    },
+    "tolerations": [
+      {
+        "key": "spot",
+        "operator": "Equal",
+        "value": "true",
+        "effect": "NoSchedule"
+      }
+    ],
+    "containers": [
+      {
+        "name": "executor",
+        "image": "bigdata-lab56:tested",
+        "resources": {
+          "requests": {
+            "cpu": "1",
+            "memory": "768Mi"
+          },
+          "limits": {
+            "cpu": "2",
+            "memory": "1Gi"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "bad_candidate_command": "exit 42",
+  "old_ready_replica_preserved": true,
+  "rollback_command_executed": true,
+  "scope": "local Kubernetes RollingUpdate, not a remote GitHub Actions run"
+}

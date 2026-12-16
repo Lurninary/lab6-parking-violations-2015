@@ -1,0 +1,11 @@
+{
+  "engine": "delta-rs/deltalake 0.22.3",
+  "versions": [
+    0,
+    1
+  ],
+  "old_version_rows": 1000,
+  "new_version_rows": 1100,
+  "time_travel_test_passed": true,
+  "scope": "separate local Delta transaction and time-travel experiment, not Spark write format"
+}

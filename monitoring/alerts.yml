@@ -1,0 +1,9 @@
+groups:
+- name: devops
+  rules:
+  - alert: ModelUnavailable
+    expr: up{job="model"} == 0
+    for: 0s
+  - alert: DataDrift
+    expr: lab_data_drift_score > 0.2
+    for: 0s

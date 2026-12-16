@@ -1,0 +1,46 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "gpu-profile",
+    "namespace": "lab6"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "nodeSelector": {
+          "accelerator": "nvidia-gpu"
+        },
+        "tolerations": [
+          {
+            "key": "nvidia.com/gpu",
+            "operator": "Exists",
+            "effect": "NoSchedule"
+          }
+        ],
+        "containers": [
+          {
+            "name": "spark",
+            "image": "bigdata-lab6-parking:tested",
+            "command": [
+              "spark-submit",
+              "--conf",
+              "spark.plugins=com.nvidia.spark.SQLPlugin",
+              "--conf",
+              "spark.task.resource.gpu.amount=0.25",
+              "/opt/lab/batch6.py"
+            ],
+            "resources": {
+              "limits": {
+                "nvidia.com/gpu": 1,
+                "cpu": "2",
+                "memory": "2Gi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

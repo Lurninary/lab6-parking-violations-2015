@@ -1,0 +1,209 @@
+[
+  {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "name": "kafka",
+      "namespace": "lab6"
+    },
+    "spec": {
+      "replicas": 1,
+      "selector": {
+        "matchLabels": {
+          "app": "kafka"
+        }
+      },
+      "template": {
+        "metadata": {
+          "labels": {
+            "app": "kafka"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "kafka",
+              "image": "docker.redpanda.com/redpandadata/redpanda:v24.3.1",
+              "ports": [
+                {
+                  "containerPort": 9092
+                }
+              ],
+              "resources": {
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                },
+                "limits": {
+                  "memory": "512Mi"
+                }
+              },
+              "args": [
+                "redpanda",
+                "start",
+                "--smp",
+                "1",
+                "--memory",
+                "384M",
+                "--reserve-memory",
+                "0M",
+                "--overprovisioned",
+                "--node-id",
+                "0",
+                "--check=false",
+                "--kafka-addr",
+                "PLAINTEXT://0.0.0.0:9092",
+                "--advertise-kafka-addr",
+                "PLAINTEXT://kafka:9092"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "name": "kafka",
+      "namespace": "lab6"
+    },
+    "spec": {
+      "selector": {
+        "app": "kafka"
+      },
+      "ports": [
+        {
+          "port": 9092
+        }
+      ]
+    }
+  },
+  {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "name": "redis",
+      "namespace": "lab6"
+    },
+    "spec": {
+      "replicas": 1,
+      "selector": {
+        "matchLabels": {
+          "app": "redis"
+        }
+      },
+      "template": {
+        "metadata": {
+          "labels": {
+            "app": "redis"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "redis",
+              "image": "redis:7.4.1-alpine",
+              "ports": [
+                {
+                  "containerPort": 6379
+                }
+              ],
+              "resources": {
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                },
+                "limits": {
+                  "memory": "96Mi"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "name": "redis",
+      "namespace": "lab6"
+    },
+    "spec": {
+      "selector": {
+        "app": "redis"
+      },
+      "ports": [
+        {
+          "port": 6379
+        }
+      ]
+    }
+  },
+  {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "name": "node-exporter",
+      "namespace": "lab6"
+    },
+    "spec": {
+      "replicas": 1,
+      "selector": {
+        "matchLabels": {
+          "app": "node-exporter"
+        }
+      },
+      "template": {
+        "metadata": {
+          "labels": {
+            "app": "node-exporter"
+          }
+        },
+        "spec": {
+          "containers": [
+            {
+              "name": "node-exporter",
+              "image": "prom/node-exporter:v1.8.2",
+              "ports": [
+                {
+                  "containerPort": 9100
+                }
+              ],
+              "resources": {
+                "requests": {
+                  "cpu": "50m",
+                  "memory": "64Mi"
+                },
+                "limits": {
+                  "memory": "64Mi"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "name": "node-exporter",
+      "namespace": "lab6"
+    },
+    "spec": {
+      "selector": {
+        "app": "node-exporter"
+      },
+      "ports": [
+        {
+          "port": 9100
+        }
+      ]
+    }
+  }
+]

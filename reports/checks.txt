@@ -1,0 +1,13 @@
+test_delta_time_travel (test_results.Results.test_delta_time_travel) ... ok
+test_dynamic_profile (test_results.Results.test_dynamic_profile) ... ok
+test_gpu_manifest_only (test_results.Results.test_gpu_manifest_only) ... ok
+test_kubernetes_real (test_results.Results.test_kubernetes_real) ... ok
+test_local_dvc (test_results.Results.test_local_dvc) ... ok
+test_no_production_sla_claim (test_results.Results.test_no_production_sla_claim) ... ok
+test_rollback (test_results.Results.test_rollback) ... ok
+test_same_work (test_results.Results.test_same_work) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.042s
+
+OK

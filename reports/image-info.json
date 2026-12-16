@@ -1,0 +1,9 @@
+{
+  "image": "bigdata-lab6-parking:tested",
+  "image_id": "sha256:d9f408c9ad071f05f9cd6df77d3c4017099b06d9e917797ac1b5f0974d0d6657",
+  "image_bytes": 2357105174,
+  "memory_for_docker_gib": 6,
+  "fixture_bytes": 2843989,
+  "wheel_archives_not_in_final_layer": true,
+  "registry_push_performed": false
+}

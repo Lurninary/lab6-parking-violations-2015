@@ -1,0 +1,9 @@
+{
+  "actual_dvc": true,
+  "mode": "--no-scm",
+  "source_sha256": "2315b106ce9a7f33c33bc3d3c7b939560f8c3b0ca53d9d4fc77b0c1203bf093b",
+  "status": "Data and pipelines are up to date.\n",
+  "git_add_commit_push_performed": false,
+  "remote_push_performed": false,
+  "scope": "local fixture tracking, cache stays in disposable container"
+}

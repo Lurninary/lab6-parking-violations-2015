@@ -1,0 +1,10 @@
+name: Local reviewable data CI
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - run: docker compose build
+    - run: docker compose up -d
+    - run: docker compose logs --no-color

@@ -1,0 +1,92 @@
+{
+  "dataset": "Parking_Violations_2015",
+  "variant": 3,
+  "profiles": [
+    {
+      "dataset": "Parking_Violations_2015",
+      "dynamic_allocation": "false",
+      "executor_cpu_seconds": 3.5429771,
+      "executor_idle_timeout": "not-set",
+      "phases": [
+        {
+          "checksum": 3686,
+          "phase": 0,
+          "records": 22385,
+          "seconds": 3.7026610374450684
+        },
+        {
+          "checksum": 3686,
+          "phase": 1,
+          "records": 22385,
+          "seconds": 0.8002815246582031
+        },
+        {
+          "checksum": 3686,
+          "phase": 2,
+          "records": 22385,
+          "seconds": 1.4998996257781982
+        }
+      ],
+      "seconds": 39.33529877662659,
+      "profile": "baseline",
+      "executor_core_seconds": 99.93668270111084,
+      "driver_seconds": 61.08388137817383,
+      "cost_model_usd": 0.0017891173786587188,
+      "cost_source": "explicit scenario: 0.04 USD per vCPU-hour, not a provider invoice; driver included; local CPU reserved-core-seconds measured from pod samples"
+    },
+    {
+      "dataset": "Parking_Violations_2015",
+      "dynamic_allocation": "true",
+      "executor_cpu_seconds": 2.1865986,
+      "executor_idle_timeout": "5s",
+      "phases": [
+        {
+          "checksum": 3686,
+          "phase": 0,
+          "records": 22385,
+          "seconds": 2.5320966243743896
+        },
+        {
+          "checksum": 3686,
+          "phase": 1,
+          "records": 22385,
+          "seconds": 0.8056480884552002
+        },
+        {
+          "checksum": 3686,
+          "phase": 2,
+          "records": 22385,
+          "seconds": 0.5943281650543213
+        }
+      ],
+      "seconds": 37.048476696014404,
+      "profile": "dynamic",
+      "executor_core_seconds": 44.53594899177551,
+      "driver_seconds": 54.515024185180664,
+      "cost_model_usd": 0.0011005663686328463,
+      "cost_source": "explicit scenario: 0.04 USD per vCPU-hour, not a provider invoice; driver included; local CPU reserved-core-seconds measured from pod samples"
+    }
+  ],
+  "cost_savings_percent": 38.485513484982825,
+  "cost_model_only": true,
+  "same_work_verified": true,
+  "observed_probe_availability": 1.0,
+  "availability_scope_seconds": 165.5858678817749,
+  "long_term_sla_proven": false,
+  "pod_recovery_seconds": 6.412079095840454,
+  "gpu_executed": false,
+  "gpu_client_validation": true,
+  "operators": [
+    "Spark",
+    "Flink",
+    "KEDA"
+  ],
+  "actual_kubernetes_execution": true,
+  "external_git_push_performed": false,
+  "cost_efficiency_percent": 2.9509966333315254,
+  "cost_efficiency_lower_bound_measured": true,
+  "cost_efficiency_requirement_verified": false,
+  "ideal_time_is_lower_bound": true,
+  "cost_efficiency_definition": "ideal CPU lower bound at two cores divided by measured job wall time; includes idle schedule and overhead, not a cloud bill",
+  "variant_cost_gate_passed": true
+}

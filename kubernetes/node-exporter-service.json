@@ -1,0 +1,18 @@
+{
+  "apiVersion": "v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "node-exporter",
+    "namespace": "lab6"
+  },
+  "spec": {
+    "selector": {
+      "app": "node-exporter"
+    },
+    "ports": [
+      {
+        "port": 9100
+      }
+    ]
+  }
+}

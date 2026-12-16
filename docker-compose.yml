@@ -1,0 +1,40 @@
+name: lab6-parking
+services:
+  build-app:
+    image: bigdata-lab6-parking:tested
+    build: .
+    command:
+    - python
+    - -c
+    - print("dataset image ready")
+  kubernetes:
+    build:
+      context: .
+      dockerfile: Dockerfile.orchestrator
+    image: bigdata-lab6-orchestrator:3
+    volumes:
+    - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      APP_IMAGE: bigdata-lab6-parking:tested
+      CLUSTER_NAME: lab6-parking
+      DVC_IMAGE: bigdata-lab6-dvc:parking
+    ports:
+    - 3063:3000
+    - 9063:9090
+    - 8063:8080
+    - 127.0.0.1:8563:8081
+    depends_on:
+      build-app:
+        condition: service_completed_successfully
+      data-version:
+        condition: service_completed_successfully
+    mem_limit: 768m
+  data-version:
+    image: bigdata-lab6-dvc:parking
+    build:
+      context: .
+      dockerfile: Dockerfile.dvc
+    command:
+    - python
+    - -c
+    - print("DVC image ready")
